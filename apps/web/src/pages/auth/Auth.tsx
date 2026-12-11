@@ -36,6 +36,7 @@ import { clearSpaceSelection } from "../../lib/query/rpc";
 import { authErrorText, credentialIssueText } from "../../lib/query/user-error";
 import { PasswordResetUnavailable } from "./PasswordResetUnavailable";
 
+const brand = { name: "Workspace Bots" };
 const fieldClass = "mt-2";
 export const submitClass = "mt-3 w-full";
 
@@ -144,7 +145,7 @@ export function AuthPage({
     ) : presented && mode === "in" ? (
       <Trans>Welcome back</Trans>
     ) : mode === "in" ? (
-      <Trans>Sign in to Rakazo</Trans>
+      <Trans>Sign in to {brand.name}</Trans>
     ) : mode === "up" ? (
       <Trans>Create your account</Trans>
     ) : (

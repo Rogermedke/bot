@@ -309,12 +309,10 @@ jobs:
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
       vars.PRODUCTION_DEPLOY_ENABLED == 'true'
-    # The host pulls the image published for this commit; it builds only if that pull fails.
+    # The host pulls the image published for this commit.
     # Only checks that catch a broken server gate the deploy; lint, E2E, and Docker drills report on their own.
     needs: [tests, publish-server-image]
     runs-on: ubuntu-latest
-    # Matches infra/compose/deploy-main.sh's own limits, including a fallback build, rollback, and
-    # waiting twice for a replaced worker to finish its jobs.
     timeout-minutes: 140
     concurrency:
       group: production
@@ -322,10 +320,9 @@ jobs:
       queue: max
     environment:
       name: production
-      url: https://app.rakazo.com
+      url: https://bots.workspaceai.com.br
     permissions:
       contents: read
-      id-token: write
     steps:
       # A deploy that waited behind a newer merge leaves production to that merge's own deploy, so a
       # burst of merges skips to its newest commit and a late older revision never rolls back.
@@ -339,20 +336,6 @@ jobs:
           else
             echo "Skipped: main is now $head, which has its own deploy." >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      # Production SSH is reachable only over the tailnet; the runner joins with a short-lived
-      # GitHub OIDC identity scoped to this environment, so no Tailscale secret is stored.
-      - name: Join the tailnet
-        if: steps.head.outputs.current == 'true'
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
-        with:
-          # 1.106 or newer adds a post-quantum key exchange to the tunnel; the action defaults to an older release.
-          version: 1.106.4
-          sha256sum: b2ed0c7b6109669d690ceef57e9112a0fc24f45c5cafacdc2ae999a91d1050f1
-          oauth-client-id: ${{ vars.TAILSCALE_CLIENT_ID }}
-          audience: ${{ vars.TAILSCALE_AUDIENCE }}
-          tags: tag:ci
-          ping: ${{ secrets.PRODUCTION_SSH_HOST }}
 
       - name: Configure production SSH identity
         if: steps.head.outputs.current == 'true'

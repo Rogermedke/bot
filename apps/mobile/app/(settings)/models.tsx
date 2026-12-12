@@ -471,7 +471,7 @@ export default function Models() {
               />
             ) : null}
             {/* Connections are the account's in every Space, so a Space's override lists only its models. */}
-            {target.scope === "account" && !firstConnection ? (
+            {target.scope === "account" && credentials.length > 0 ? (
               <ModelProviders
                 catalog={catalog}
                 credentials={credentials}

@@ -21,7 +21,10 @@ export async function enqueueBotIntroRun(deps: RouterDeps, actor: Actor, bot: Bo
   if ((await modelSetup(deps, actor)).needsModel) return;
   const isFirstBot = bot.spawnKey === FIRST_BOT_SPAWN_KEY;
   const [user, space] = await Promise.all([
-    deps.prisma.user.findUnique({ where: { id: actor.userId }, select: { name: true } }),
+    deps.prisma.user.findUnique({
+      where: { id: actor.userId },
+      select: { name: true, locale: true },
+    }),
     deps.prisma.space.findUnique({
       where: { id: actor.spaceId },
       select: { name: true, isDefault: true, createdByUserId: true },
@@ -38,6 +41,7 @@ export async function enqueueBotIntroRun(deps: RouterDeps, actor: Actor, bot: Bo
       : null;
   const prompt = botIntroPrompt({
     userName: displayName(user?.name, ""),
+    locale: user?.locale,
     spaceName: space && !space.isDefault ? space.name.trim() || null : null,
     disabledBuiltinTools: bot.disabledBuiltinTools ?? [],
     signupSurvey,

@@ -450,7 +450,7 @@ export function ModelSettingsOverlay({
               connectionIds={credentials.map((credential) => credential.id)}
             />
           )}
-          {scope === "space" || firstConnection ? null : (
+          {scope === "space" || credentials.length === 0 ? null : (
             <ProvidersSection
               credentials={credentials}
               providers={allProviders}

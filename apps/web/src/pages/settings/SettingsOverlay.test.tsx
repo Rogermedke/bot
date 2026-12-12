@@ -372,6 +372,7 @@ it("says what a page is for only where its name does not", async () => {
   }
   const voice = await render({ section: "voice" });
   try {
+    expect(voice.container.querySelector('[data-testid="settings-nav-voice"]')).toBeNull();
     expect(voice.container.querySelector("h2 + p")?.textContent).toBe(
       "Calls, dictation, and replies read aloud.",
     );

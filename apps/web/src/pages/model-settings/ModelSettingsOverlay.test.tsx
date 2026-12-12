@@ -455,6 +455,7 @@ it("shows a stored BYOK key when provider settings reopen", async () => {
 
     models.credentials.mockResolvedValue([]);
     await confirmDisconnect(view.container);
+    expect(view.container.querySelector('[data-testid="model-providers"]')).toBeNull();
     expect(models.disconnect).toHaveBeenCalledWith({
       provider: "deepseek",
       credentialId: "cred-deepseek",
@@ -2097,6 +2098,7 @@ it("shows localized errorText guidance instead of raw error.message when saving 
 
 it("probes, verifies, and connects a personal local CLI provider without asking for an API key", async () => {
   models.list.mockResolvedValue([
+    deepseekEntry,
     {
       provider: "antigravity-cli",
       providerName: "Gemini (Antigravity CLI)",
@@ -2113,7 +2115,7 @@ it("probes, verifies, and connects a personal local CLI provider without asking 
       },
     },
   ]);
-  models.credentials.mockResolvedValue([]);
+  models.credentials.mockResolvedValue([deepseekCredential]);
   models.probeCli
     .mockRejectedValueOnce(new Error("Antigravity is not signed in."))
     .mockResolvedValueOnce({

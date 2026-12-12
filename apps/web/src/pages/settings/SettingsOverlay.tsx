@@ -246,14 +246,15 @@ export function SettingsOverlay({
     nav.scrollBy({ left: nav.clientWidth * 0.75 * direction * (rtl ? -1 : 1), behavior: "smooth" });
   }
 
+  const currentSection =
+    section === "voice"
+      ? { label: t`Voice`, description: t`Calls, dictation, and replies read aloud.` }
+      : navItems.find((item) => item.id === section);
   const sectionTitle =
     section === "space"
       ? (space?.name ?? t`Space`)
-      : (navItems.find((item) => item.id === section)?.label ??
-        (section === "general" ? t`General` : t`Settings`));
-
-  const sectionDescription =
-    section === "space" ? undefined : navItems.find((item) => item.id === section)?.description;
+      : (currentSection?.label ?? (section === "general" ? t`General` : t`Settings`));
+  const sectionDescription = currentSection?.description;
 
   const closeLabel =
     section === "models"

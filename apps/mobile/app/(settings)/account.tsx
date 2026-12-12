@@ -555,11 +555,6 @@ export default function Account() {
               href: "/memory",
               icon: { ios: "brain", android: { material: "brain" } },
             } as const,
-            {
-              title: t`Voice`,
-              href: "/voice",
-              icon: { ios: "speaker.wave.2", android: "volume-high-outline" },
-            } as const,
             ...(messagingEnabled
               ? [
                   {

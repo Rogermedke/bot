@@ -80,6 +80,10 @@ describe("bot intro run", () => {
 
   it("queues an invisible-prompt run so the bot asks what it is for", async () => {
     const { create, enqueue, deps } = introDeps();
+    vi.mocked(deps.prisma.user.findUnique).mockResolvedValue({
+      name: "Ada Lovelace",
+      locale: "pt-BR",
+    } as never);
 
     await enqueueBotIntroRun(deps, actor, bot);
 
@@ -97,8 +101,14 @@ describe("bot intro run", () => {
     const [taskCall, runCall] = create.mock.calls as Array<
       [{ data: { prompt?: string; trigger?: string; taskId?: string } }]
     >;
+    expect(taskCall?.[0].data.prompt).toContain("pt-BR");
     expect(taskCall?.[0].data.prompt).toBe(
-      botIntroPrompt({ userName: "Ada Lovelace", spaceName: null, disabledBuiltinTools: [] }),
+      botIntroPrompt({
+        userName: "Ada Lovelace",
+        locale: "pt-BR",
+        spaceName: null,
+        disabledBuiltinTools: [],
+      }),
     );
     expect(runCall?.[0].data.trigger).toBe("created");
     // The Run must reference the Task this same call created, not a stale or

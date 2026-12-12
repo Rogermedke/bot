@@ -23,6 +23,7 @@ function formatSignupSurveyContext(survey: BotIntroSignupSurvey | null | undefin
 /** The creation intro's hidden prompt. It names only the tools this bot still has. */
 export function botIntroPrompt(input: {
   userName: string;
+  locale?: string | null;
   spaceName: string | null;
   disabledBuiltinTools: readonly string[];
   signupSurvey?: BotIntroSignupSurvey | null;
@@ -43,9 +44,12 @@ export function botIntroPrompt(input: {
     ]
       .filter(Boolean)
       .join(" "),
+    input.locale
+      ? `Use ${input.locale} for the greeting, question, every option and subsequent replies unless the user requests another language.`
+      : undefined,
     // The greeting goes in the question itself, so the card stands on its own.
     canAsk
-      ? `Call ask_user right away, with no text before it. Its question greets them${byName} in a few words and asks what they want you for (or, if your profile already makes that clear, what to tackle first), with ${options}. They can also type their own answer.`
+      ? `Call ask_user right away, with no text before it. Its question greets them${byName} in a few words and asks what they want you for (or, if your profile already makes that clear, what to tackle first), with ${options}. Omit a catch-all option because the app already lets them type their own answer.`
       : `Greet them${byName} in a few words and ask in one sentence what they want you for (or, if your profile already makes that clear, what to tackle first), suggesting ${options}.`,
     hasReason
       ? "Build directly on what they said they signed up for instead of asking from scratch."

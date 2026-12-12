@@ -38,7 +38,6 @@ import {
   computersAreUnavailable,
 } from "../../components/computers/ComputersUnavailableHint";
 import { AccountDataSettings } from "../../components/settings/AccountDataSettings";
-import { ApiKeysSettings } from "../../components/settings/ApiKeysSettings";
 import { McpClientsSettings } from "../../components/settings/McpClientsSettings";
 import {
   SettingsGroup,
@@ -484,7 +483,6 @@ export function GeneralSettingsPanels({
         </SettingsGroup>
       ) : null}
 
-      <ApiKeysSettings />
       <McpClientsSettings />
 
       <SettingsGroup title={<Trans>Data</Trans>} data-testid="account-data">
